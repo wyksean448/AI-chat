@@ -1,80 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, Deno</title>
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Recursive_Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
-  <style>
-    img {
-      display: inline-block;
-      vertical-align: middle;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 接口格式测试工具</title>
+    <style>
+        :root { --primary-color: #2563eb; --bg-color: #f8fafc; --card-bg: #ffffff; --border-color: #e2e8f0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg-color); color: #1e293b; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.5; }
+        .card { background: var(--card-bg); padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 24px; border: 1px solid var(--border-color); }
+        h2 { margin-top: 0; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; color: #475569; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 14px; transition: border-color 0.2s; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        textarea { height: 100px; resize: vertical; }
+        button { background-color: var(--primary-color); color: white; border: none; padding: 12px 24px; font-size: 16px; font-weight: 600; border-radius: 6px; cursor: pointer; width: 100%; transition: opacity 0.2s; }
+        button:hover { opacity: 0.9; }
+        button:disabled { background-color: #94a3b8; cursor: not-allowed; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-size: 13px; min-height: 150px; margin: 0; }
+        .help-text { font-size: 12px; color: #64748b; margin-top: 6px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    </style>
 </head>
-
 <body>
-    <main>
-      <section>
-        <a href="https://deno.com/deploy">
-        </a>
-      <h1>
-        <p>
-          Hello, Deno!
-        </p>
-      </h1>
-      <p>
-        This little example is being served by <a href="https://deno.com/">Deno</a>.
-        You can run it locally or in porduction on <a href="https://deno.com/deploy">Deno Deploy</a> or other hosting platforms.
-      </p>
-      <ul>
-        <li>Run it locally with<code>deno task dev</code></li>
-        <li>Deploy it to <a href="https://deno.com/deploy">Deno Deploy</a> via the CLI by running<code>deno deploy</code></li>
-        <li>Run it locally and share it publically by running <code>deno deploy --connected</code></li>
-      </ul>
-    </section>
-      <hr>
-    <section>
-      <h2>What's next?</h2>
-      <p>
-        You can clone this example and deploy it to Deno Deploy in just a few clicks
-        <a href="https://app.deno.com/new?clone=https://github.com/denoland/examples&path=hello-world"><img src="https://deno.com/button" alt="Deploy on Deno"/></a>
-      </p>
-      <ul>
-        <li>
-          <a href="https://docs.deno.com/examples">More examples in the Deno Docs</a>
-        </li>
-        <li>
-          <a href="https://deno.com/deploy">Deno Deploy Early Access</a>
-        </li>
-      </ul>
-    </section>
-    </main>
-    <hr>
-    <footer>
-      <section>
-      <ul class="flex-btwn">
-        <li>
-          <a href="https://deno.com">BlueSky</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Twitter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">YouTube</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Newsletter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Deno</a>
-        </li>
-      </ul>
-      </section>
-    </footer>
+
+    <h2>🛠️ API 多协议联调测试台</h2>
+
+    <div class="card">
+        <div class="grid-2">
+            <div class="form-group">
+                <label>中转接口地址 (Base URL)</label>
+                <input type="text" id="baseUrl" value="https://blazeai.boxu.dev">
+            </div>
+            <div class="form-group">
+                <label>API Key (密钥)</label>
+                <!-- 这里填入你的真实 key 测试，注意不要泄露 -->
+                <input type="password" id="apiKey" value="sk-blaze-Vomp6Oo2XntMj7iNeWnJGC9hcb1MmEzehIWHc3D11p73YQQu">
+            </div>
+        </div>
+        
+        <div class="grid-2">
+            <div class="form-group">
+                <label>请求协议格式 (Format)</label>
+                <select id="formatSelect" onchange="handleFormatChange()">
+                    <option value="claude">1. Claude (Anthropic Messages API)</option>
+                    <option value="openai">2. OpenAI (Chat Completions API)</option>
+                    <option value="codex">3. Codex (OpenAI Completions API)</option>
+                </select>
+                <div class="help-text" id="formatHelp">使用 /v1/messages 端点，需配置 x-api-key 请求头。</div>
+            </div>
+            <div class="form-group">
+                <label>模型名称 (Model)</label>
+                <input type="text" id="modelName" value="claude-3-haiku-20240307">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>测试提问 (Prompt / Message)</label>
+            <textarea id="promptInput">请写一段 JavaScript 代码，输出 Hello World。</textarea>
+        </div>
+
+        <button onclick="sendRequest()" id="sendBtn">🚀 发送测试请求</button>
+    </div>
+
+    <div class="card">
+        <label>响应数据 (Response)</label>
+        <pre id="responseOutput">// 等待发送请求...</pre>
+    </div>
+
+    <script>
+        // 监听格式下拉框变化，自动填写对应的默认模型和提示文本
+        function handleFormatChange() {
+            const format = document.getElementById('formatSelect').value;
+            const modelInput = document.getElementById('modelName');
+            const helpText = document.getElementById('formatHelp');
+            
+            if (format === 'claude') {
+                modelInput.value = 'claude-3-haiku-20240307'; // 或 claude-3-5-sonnet-20240620
+                helpText.innerText = '使用 /v1/messages 端点，通过 x-api-key 鉴权。';
+            } else if (format === 'openai') {
+                modelInput.value = 'gpt-3.5-turbo';
+                helpText.innerText = '使用 /v1/chat/completions 端点，通过 Bearer Token 鉴权，支持一问一答。';
+            } else if (format === 'codex') {
+                // OpenAI 推荐的传统补全模型
+                modelInput.value = 'gpt-3.5-turbo-instruct'; 
+                helpText.innerText = '使用 /v1/completions 端点，单行 prompt 续写(早期 Codex 代码补全格式)。';
+            }
+        }
+
+        async function sendRequest() {
+            const baseUrl = document.getElementById('baseUrl').value.replace(/\/$/, ''); // 去除末尾斜杠
+            const apiKey = document.getElementById('apiKey').value;
+            const format = document.getElementById('formatSelect').value;
+            const model = document.getElementById('modelName').value;
+            const prompt = document.getElementById('promptInput').value;
+            
+            const btn = document.getElementById('sendBtn');
+            const output = document.getElementById('responseOutput');
+
+            btn.innerText = "⏳ 请求发送中...";
+            btn.disabled = true;
+            output.innerText = "请求发送中...\n(请注意查看浏览器的 F12 网络控制台以排查跨域错误)";
+
+            let endpoint = "";
+            let headers = {};
+            let payload = {};
+
+            // 1. Claude 原生格式配置
+            if (format === 'claude') {
+                endpoint = "/v1/messages";
+                headers = {
+                    "x-api-key": apiKey,
+                    "anthropic-version": "2023-06-01",
+                    "Content-Type": "application/json"
+                };
+                payload = {
+                    model: model,
+                    max_tokens: 1024,
+                    messages:[{ role: "user", content: prompt }]
+                };
+            } 
+            // 2. OpenAI 对话格式配置
+            else if (format === 'openai') {
+                endpoint = "/v1/chat/completions";
+                headers = {
+                    "Authorization": `Bearer ${apiKey}`,
+                    "Content-Type": "application/json"
+                };
+                payload = {
+                    model: model,
+                    messages:[{ role: "user", content: prompt }]
+                };
+            } 
+            // 3. Codex (Completions 续写) 格式配置
+            else if (format === 'codex') {
+                endpoint = "/v1/completions";
+                headers = {
+                    "Authorization": `Bearer ${apiKey}`,
+                    "Content-Type": "application/json"
+                };
+                payload = {
+                    model: model,
+                    prompt: prompt,
+                    max_tokens: 1024,
+                    temperature: 0.2
+                };
+            }
+
+            const requestUrl = baseUrl + endpoint;
+
+            try {
+                // 打印组装好的请求信息以供调试
+                console.log("Request URL:", requestUrl);
+                console.log("Request Headers:", headers);
+                console.log("Request Payload:", payload);
+
+                const response = await fetch(requestUrl, {
+                    method: "POST",
+                    headers: headers,
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                // 将响应结果美化格式输出到页面上
+                output.innerText = `【请求端点】: POST ${endpoint}\n【HTTP 状态码】: ${response.status}\n\n【返回结果 (JSON)】:\n` + JSON.stringify(data, null, 2);
+            } catch (error) {
+                output.innerText = `❌ 请求失败\n\n错误信息: ${error.message}\n\n可能原因:\n1. 您的网络无法访问该接口。\n2. 中转站没有配置 CORS 允许跨域请求 (浏览器拦截了请求)。如果是跨域问题，请使用后端代码(如 Deno Worker)发起请求。`;
+            } finally {
+                btn.innerText = "🚀 发送测试请求";
+                btn.disabled = false;
+            }
+        }
+    </script>
 </body>
 </html>
